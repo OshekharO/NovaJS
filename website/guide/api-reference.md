@@ -98,7 +98,29 @@ class Tilemap {
 }
 ```
 
-### EventEmitter
+### ParticleSystem (`@novajs-engine/particles`)
+```ts
+class ParticleSystem {
+  particles: Particle[];
+  maxParticles: number;
+  emit(config: EmitterConfig, delta: number): void;
+  update(delta: number): void;
+  render(renderer: Renderer): void;
+  clear(): void;
+  readonly count: number;
+}
+
+class Particle {
+  position: Vector2;
+  velocity: Vector2;
+  life: number;
+  maxLife: number;
+  size: number;
+  color: string;
+  alpha: number;
+  update(delta: number): boolean;
+}
+```
 
 ```ts
 class EventEmitter {
@@ -109,11 +131,49 @@ class EventEmitter {
 }
 ```
 
+## Object Pool (`@novajs-engine/object-pool`)
+```ts
+class ObjectPool<T> {
+  constructor(options: { factory: () => T; reset?: (item: T) => void; maxSize?: number; preWarm?: number });
+  acquire(): T;
+  release(item: T): void;
+  releaseAll(): void;
+  clear(): void;
+  readonly size: number;
+  readonly availableSize: number;
+  readonly inUseSize: number;
+}
+```
+
+## Tween (`@novajs-engine/tween`)
+```ts
+const Easing = {
+  linear, easeIn, easeOut, easeInOut,
+  easeInQuad, easeOutQuad, easeInOutQuad,
+  easeInCubic, easeOutCubic, easeInOutCubic,
+};
+
+class Tween<Obj> {
+  constructor(options: { from: Obj; to: Obj; duration: number; easing?: (t) => number; onUpdate?: (obj, t) => void; onComplete?: () => void; loop?: boolean; yoyo?: boolean; delay?: number });
+  update(delta: number): boolean;
+  readonly isCompleted: boolean;
+  stop(): void;
+}
+
+class TweenManager {
+  add(tween: Tween<any>): void;
+  remove(tween: Tween<any>): void;
+  update(delta: number): void;
+  clear(): void;
+  readonly count: number;
+}
+```
+
 ## Renderer (`@novajs-engine/renderer-canvas`)
 
+```ts
 ### Renderer Interface
 
-```ts
 interface Renderer {
   readonly width: number;
   readonly height: number;
