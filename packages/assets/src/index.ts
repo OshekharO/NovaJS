@@ -25,3 +25,6 @@ export class Assets {
   has(key: string) { return this.cache.has(key); }
   clear() { this.cache.clear(); }
 }
+
+export { TextureAtlas } from "./TextureAtlas.js";
+export type { AtlasFrame } from "./TextureAtlas.js";
