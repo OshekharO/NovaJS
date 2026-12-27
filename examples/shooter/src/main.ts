@@ -7,8 +7,21 @@ const renderer = new CanvasRenderer(canvas, { width: 800, height: 600 });
 const game = new Game({ renderer, background: "#0f172a" });
 const input = new Input();
 
+const audioCtx = new (window as any).AudioContext();
+function beep() {
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.frequency.value = 880;
+  gain.gain.value = 0.1;
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.08);
+}
+
 class Bullet extends Entity {
   vy = -400;
+  constructor() { super({ width: 4, height: 12, color: "#facc15" }); }
   update(delta: number) { this.y += this.vy * delta; }
 }
 
@@ -30,7 +43,7 @@ class MainScene extends Scene {
   update(delta: number) {
     super.update(delta);
     this.timer += delta;
-    if (this.timer > 0.3) { this.timer = 0; const b = new Bullet(); b.x = this.player.x + 12; b.y = this.player.y; this.bullets.push(b); this.add(b); }
+    if (this.timer > 0.3) { this.timer = 0; const b = new Bullet(); b.x = this.player.x + this.player.width / 2 - b.width / 2; b.y = this.player.y; this.bullets.push(b); this.add(b); beep(); }
     this.bullets = this.bullets.filter(b => { if (b.y < -20) { this.remove(b); return false; } return true; });
   }
 }
