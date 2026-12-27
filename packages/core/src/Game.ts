@@ -88,6 +88,9 @@ export class Game {
   }
 
   setScene(scene: Scene): void {
+    if (!scene) {
+      throw new Error("NovaJS: setScene requires a Scene.");
+    }
     this.currentScene?.destroy();
     this.currentScene = scene;
     this.currentScene.create();
