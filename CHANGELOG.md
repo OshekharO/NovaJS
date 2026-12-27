@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 (in progress)
+- Performance benchmarks (core, physics).
+- Security/dependency audit clean (pnpm audit).
+- npm install verified via create-novajs.
+- API docs on website (VitePress).
+
 ## 0.8.0 (in progress)
 - Gamepad support in input package.
 - Tilemap collision resolution in physics.
