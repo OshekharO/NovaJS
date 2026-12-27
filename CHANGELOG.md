@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (in progress)
+- Gamepad support in input package.
+- Tilemap collision resolution in physics.
+- Animation state management (Animator).
+- Particles package (emitter, update, render).
+- Layering via entity z-order.
+
 ## 0.6.0 (in progress)
 - Added `create-novajs` scaffolding CLI with a starter template.
 - Hot reload provided via Vite in the starter template.
