@@ -16,7 +16,10 @@ export abstract class Scene {
     this.entities = this.entities.filter((item) => item !== entity);
   }
 
+  // Lifecycle hooks
   create(): void {}
+  onEnter(): void {}
+  onExit(): void {}
 
   update(delta: number): void {
     for (const entity of [...this.entities].sort((a, b) => a.z - b.z)) {
