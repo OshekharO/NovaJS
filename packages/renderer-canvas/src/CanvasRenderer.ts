@@ -1,4 +1,4 @@
-import type { Renderer } from "@novajs/core";
+import type { Renderer } from "@oshekharo/core";
 
 export class CanvasRenderer implements Renderer {
   private context: CanvasRenderingContext2D;

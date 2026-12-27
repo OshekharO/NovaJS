@@ -20,25 +20,25 @@ Simple enough to create your first game in minutes. Powerful enough to build com
 
 | Package | Description |
 |---------|-------------|
-| `@novajs/core` | Game, Scene, Entity, Component, Renderer, events |
-| `@novajs/renderer-canvas` | Canvas 2D renderer |
-| `@novajs/math` | Vector2, Rect |
-| `@novajs/input` | Keyboard + pointer input |
-| `@novajs/assets` | Asset loading |
-| `@novajs/physics` | Physics and collision |
-| `@novajs/animation` | Sprite animations |
-| `@novajs/audio` | Sound effects |
-| `@novajs/debug` | Debug overlay |
+| `@oshekharo/core` | Game, Scene, Entity, Component, Renderer, events |
+| `@oshekharo/renderer-canvas` | Canvas 2D renderer |
+| `@oshekharo/math` | Vector2, Rect |
+| `@oshekharo/input` | Keyboard + pointer input |
+| `@oshekharo/assets` | Asset loading |
+| `@oshekharo/physics` | Physics and collision |
+| `@oshekharo/animation` | Sprite animations |
+| `@oshekharo/audio` | Sound effects |
+| `@oshekharo/debug` | Debug overlay |
 
 ## Quick start
 
 ```bash
-pnpm add @novajs/core @novajs/renderer-canvas
+pnpm add @oshekharo/core @oshekharo/renderer-canvas
 ```
 
 ```ts
-import { Game, Scene, Entity } from "@novajs/core";
-import { CanvasRenderer } from "@novajs/renderer-canvas";
+import { Game, Scene, Entity } from "@oshekharo/core";
+import { CanvasRenderer } from "@oshekharo/renderer-canvas";
 
 const canvas = document.querySelector("canvas")!;
 const renderer = new CanvasRenderer(canvas, { width: 800, height: 600 });

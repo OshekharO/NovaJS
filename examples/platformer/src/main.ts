@@ -1,6 +1,6 @@
-import { Game, Scene, Entity } from "@novajs/core";
-import { CanvasRenderer } from "@novajs/renderer-canvas";
-import { Input } from "@novajs/input";
+import { Game, Scene, Entity } from "@oshekharo/core";
+import { CanvasRenderer } from "@oshekharo/renderer-canvas";
+import { Input } from "@oshekharo/input";
 
 const canvas = document.querySelector("canvas") as HTMLCanvasElement;
 const renderer = new CanvasRenderer(canvas, { width: 800, height: 600 });

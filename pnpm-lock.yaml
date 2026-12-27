@@ -20,10 +20,10 @@ importers:
 
   examples/hello-world:
     dependencies:
-      '@novajs/core':
+      '@oshekharo/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@novajs/renderer-canvas':
+      '@oshekharo/renderer-canvas':
         specifier: workspace:*
         version: link:../../packages/renderer-canvas
     devDependencies:
@@ -33,19 +33,19 @@ importers:
 
   examples/platformer:
     dependencies:
-      '@novajs/core':
+      '@oshekharo/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@novajs/input':
+      '@oshekharo/input':
         specifier: workspace:*
         version: link:../../packages/input
-      '@novajs/math':
+      '@oshekharo/math':
         specifier: workspace:*
         version: link:../../packages/math
-      '@novajs/physics':
+      '@oshekharo/physics':
         specifier: workspace:*
         version: link:../../packages/physics
-      '@novajs/renderer-canvas':
+      '@oshekharo/renderer-canvas':
         specifier: workspace:*
         version: link:../../packages/renderer-canvas
     devDependencies:
@@ -55,13 +55,13 @@ importers:
 
   examples/shooter:
     dependencies:
-      '@novajs/core':
+      '@oshekharo/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@novajs/input':
+      '@oshekharo/input':
         specifier: workspace:*
         version: link:../../packages/input
-      '@novajs/renderer-canvas':
+      '@oshekharo/renderer-canvas':
         specifier: workspace:*
         version: link:../../packages/renderer-canvas
     devDependencies:
@@ -79,13 +79,13 @@ importers:
 
   packages/debug:
     dependencies:
-      '@novajs/core':
+      '@oshekharo/core':
         specifier: workspace:*
         version: link:../core
 
   packages/input:
     dependencies:
-      '@novajs/core':
+      '@oshekharo/core':
         specifier: workspace:*
         version: link:../core
 
@@ -93,16 +93,16 @@ importers:
 
   packages/physics:
     dependencies:
-      '@novajs/core':
+      '@oshekharo/core':
         specifier: workspace:*
         version: link:../core
-      '@novajs/math':
+      '@oshekharo/math':
         specifier: workspace:*
         version: link:../math
 
   packages/renderer-canvas:
     dependencies:
-      '@novajs/core':
+      '@oshekharo/core':
         specifier: workspace:*
         version: link:../core
 

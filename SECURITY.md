@@ -18,7 +18,7 @@ If you discover a security vulnerability in NovaJS, please report it privately r
 
 ## Scope
 
-This policy covers the engine packages published under `@novajs/*`. Third-party plugins and example code are out of scope.
+This policy covers the engine packages published under `@oshekharo/*`. Third-party plugins and example code are out of scope.
 
 ## Disclosure
 

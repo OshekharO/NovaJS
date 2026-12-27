@@ -1,6 +1,6 @@
 {
-  "name": "@novajs/audio",
-  "version": "1.0.0",
+  "name": "@oshekharo/audio",
+  "version": "1.0.1",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

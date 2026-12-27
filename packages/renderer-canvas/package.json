@@ -1,6 +1,6 @@
 {
-  "name": "@novajs/renderer-canvas",
-  "version": "1.0.0",
+  "name": "@oshekharo/renderer-canvas",
+  "version": "1.0.1",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,6 +14,6 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@novajs/core": "workspace:*"
+    "@oshekharo/core": "workspace:*"
   }
 }

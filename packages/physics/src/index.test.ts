@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { Physics, type Body } from "./index.js";
-import { Vector2 } from "@novajs/math";
+import { Vector2 } from "@oshekharo/math";
 
 describe("Physics", () => {
   it("applies gravity", () => {

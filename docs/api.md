@@ -4,7 +4,7 @@ Welcome! This guide explains the main building blocks of NovaJS. Each section in
 
 ---
 
-## @novajs/core
+## @oshekharo/core
 
 ### Game
 
@@ -71,7 +71,7 @@ game.events.on("update", (delta) => { /* every frame */ });
 
 ---
 
-## @novajs/renderer-canvas
+## @oshekharo/renderer-canvas
 
 ### CanvasRenderer
 
@@ -86,7 +86,7 @@ Supports `fillRect` and `drawImage` (for sprites).
 
 ---
 
-## @novajs/math
+## @oshekharo/math
 
 ### Vector2
 
@@ -110,7 +110,7 @@ r.intersects(otherRect); // boolean
 
 ---
 
-## @novajs/input
+## @oshekharo/input
 
 ### Input
 
@@ -125,7 +125,7 @@ input.endFrame(); // call at end of update
 
 ---
 
-## @novajs/assets
+## @oshekharo/assets
 
 ### Assets
 
@@ -138,7 +138,7 @@ const img = await assets.loadImage("player.png");
 
 ---
 
-## @novajs/physics
+## @oshekharo/physics
 
 ### Physics
 
@@ -152,7 +152,7 @@ physics.resolveCollision(a, b);
 
 ---
 
-## @novajs/animation
+## @oshekharo/animation
 
 ### SpriteAnimation
 
@@ -166,7 +166,7 @@ renderer.drawImage(sheet, anim.currentFrame.x, anim.currentFrame.y, ...);
 
 ---
 
-## @novajs/audio
+## @oshekharo/audio
 
 ### AudioPlayer
 
@@ -180,7 +180,7 @@ audio.play("jump");
 
 ---
 
-## @novajs/debug
+## @oshekharo/debug
 
 ### DebugOverlay
 
