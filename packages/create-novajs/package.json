@@ -1,0 +1,10 @@
+{
+  "name": "create-novajs",
+  "version": "0.6.0",
+  "description": "Scaffold a new NovaJS game project.",
+  "type": "module",
+  "bin": { "create-novajs": "./dist/index.js" },
+  "files": ["dist", "template"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "devDependencies": { "@types/node": "^20.0.0" }
+}

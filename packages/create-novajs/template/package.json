@@ -1,0 +1,13 @@
+{
+  "name": "novajs-starter",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite" },
+  "dependencies": {
+    "@novajs-engine/core": "^1.0.0",
+    "@novajs-engine/renderer-canvas": "^1.0.0",
+    "@novajs-engine/input": "^1.0.0"
+  },
+  "devDependencies": { "vite": "^6.0.0" }
+}
+EOF
