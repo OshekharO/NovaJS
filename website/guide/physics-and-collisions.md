@@ -29,11 +29,22 @@ const body: Body = {
 - `physics.resolveTilemap(body, tilemap)` — resolve body against a `Tilemap`.
 - `aabbOverlap(a, b)` — check if two bodies overlap.
 
-## Tilemap Collision
+## Tilemap Loading
+
+Load from JSON or Tiled (`.tmj`) format:
 
 ```ts
 import { Tilemap } from "@novajs-engine/core";
 
-const tilemap = new Tilemap({ tileWidth: 32, tileHeight: 32, columns: 25, rows: 19, layers: [{ data: [...], solid: [...] }] });
-physics.resolveTilemap(body, tilemap);
+// From a NovaJS JSON project file
+const map = Tilemap.fromJSON(jsonData);
+
+// From a Tiled map export (mark solid tile GIDs)
+const solidGids = new Set([1, 2, 3]);
+const tiledMap = Tilemap.fromTiled(tiledJson, solidGids);
+
+// Serialize back
+const saved = tiledMap.toJSON();
 ```
+
+Multiple layers are supported — layers whose name contains "collision" or "solid" are treated as solid layers automatically.

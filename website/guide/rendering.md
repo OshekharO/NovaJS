@@ -21,6 +21,26 @@ const renderer = new CanvasRenderer(canvas, { width: 800, height: 600 });
 - **Render batching** — consecutive `fillRect` calls with the same color are batched into a single draw call automatically. Transparent colors (rgba) are drawn immediately to preserve alpha correctness.
 - **Flush** — `renderer.flush()` commits any batched commands. Called automatically by the game loop after each frame.
 
+## Tilemap Rendering
+
+```ts
+import { Tilemap } from "@novajs-engine/core";
+
+const tilemap = new Tilemap({
+  tileWidth: 32,
+  tileHeight: 32,
+  columns: 25,
+  rows: 19,
+  layers: [{ data: [...], solid: [...] }],
+  tilesetImage,
+});
+
+// In your scene render, passing camera offset
+tilemap.render(renderer, camera.x, camera.y);
+```
+
+Each layer is rendered in order. Empty tiles (value `< 0`) are skipped. When a tileset image is provided, tiles are drawn from a sprite sheet using `tilesPerRow`.
+
 ## Renderer Interface
 
 ```ts

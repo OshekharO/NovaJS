@@ -92,6 +92,9 @@ class Tilemap {
   setTile(layer, col, row, value): void;
   worldToTile(x, y): { col, row };
   render(renderer, cameraX?, cameraY?): void;
+  static fromJSON(data): Tilemap;
+  static fromTiled(tiled, solidGids?): Tilemap;
+  toJSON(): { tileWidth, tileHeight, columns, rows, layers };
 }
 ```
 

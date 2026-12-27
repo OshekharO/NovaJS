@@ -56,8 +56,51 @@ export class Tilemap {
     layer.data[row * this.columns + col] = value;
   }
 
-  worldToTile(x: number, y: number): { col: number; row: number } {
-    return { col: Math.floor(x / this.tileWidth), row: Math.floor(y / this.tileHeight) };
+  static fromJSON(data: {
+    tileWidth: number;
+    tileHeight: number;
+    columns: number;
+    rows: number;
+    layers: TilemapLayer[];
+    tilesetImage?: any;
+    tileSize?: number;
+  }): Tilemap {
+    return new Tilemap(data);
+  }
+
+  static fromTiled(tiled: any, solidGids?: Set<number>): Tilemap {
+    const tileWidth = tiled.tilewidth ?? tiled.tileWidth ?? 32;
+    const tileHeight = tiled.tileheight ?? tiled.tileHeight ?? 32;
+    const columns = tiled.width;
+    const rows = tiled.height;
+
+    const layers: TilemapLayer[] = (tiled.layers ?? []).map((l: any) => {
+      const data: number[] = Array.isArray(l.data) ? [...l.data] : [];
+      const solid = l.name?.toLowerCase().includes("collision") || l.name?.toLowerCase().includes("solid")
+        ? data.map((v) => (v > 0 ? true : false))
+        : solidGids
+        ? data.map((v) => (v > 0 && solidGids.has(v) ? true : false))
+        : undefined;
+      return { data, solid };
+    });
+
+    return new Tilemap({ tileWidth, tileHeight, columns, rows, layers });
+  }
+
+  toJSON(): {
+    tileWidth: number;
+    tileHeight: number;
+    columns: number;
+    rows: number;
+    layers: TilemapLayer[];
+  } {
+    return {
+      tileWidth: this.tileWidth,
+      tileHeight: this.tileHeight,
+      columns: this.columns,
+      rows: this.rows,
+      layers: this.layers,
+    };
   }
 
   render(renderer: any, cameraX = 0, cameraY = 0): void {
