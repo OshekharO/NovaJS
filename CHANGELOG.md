@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 (unreleased)
+- Core: added lifecycle integration tests (scene transitions, entity/component cleanup).
+- Core: fixed spurious `scene:stop` event emitted on fresh `Game.start()`.
+- Docs: configured custom domain nova.js.org for GitHub Pages.
+
 ## 0.5.0
 - Debug overlay package.
 - Platformer example template.
