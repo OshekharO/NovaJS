@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0 (in progress)
+- Added `create-novajs` scaffolding CLI with a starter template.
+
 ## 0.5.1 (unreleased)
 - Core: added lifecycle integration tests (scene transitions, entity/component cleanup).
 - Core: fixed spurious `scene:stop` event emitted on fresh `Game.start()`.
