@@ -12,4 +12,6 @@ export type { Renderer } from "./Renderer.js";
 export { EventEmitter } from "./Events.js";
 export type { EventHandler } from "./Events.js";
 
+export { Camera } from "./Camera.js";
+
 export type { Plugin } from "./Plugin.js";

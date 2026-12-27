@@ -6,6 +6,8 @@ export class CanvasRenderer implements Renderer {
   width: number;
   height: number;
 
+  private camera: { x: number; y: number; zoom: number } | null = null;
+
   constructor(
     private canvas: HTMLCanvasElement,
     options: { width?: number; height?: number } = {}
@@ -24,7 +26,19 @@ export class CanvasRenderer implements Renderer {
     this.resize(this.width, this.height);
   }
 
+  setCamera(camera: { x: number; y: number; zoom: number } | null): void {
+    this.camera = camera;
+  }
+
+  private transform(x: number, y: number): { x: number; y: number; s: number } {
+    const zoom = this.camera?.zoom ?? 1;
+    const cx = this.camera?.x ?? 0;
+    const cy = this.camera?.y ?? 0;
+    return { x: (x - cx) * zoom, y: (y - cy) * zoom, s: zoom };
+  }
+
   clear(color: string): void {
+    this.context.setTransform(1, 0, 0, 1, 0, 0);
     this.context.fillStyle = color;
     this.context.fillRect(0, 0, this.width, this.height);
   }
@@ -36,8 +50,9 @@ export class CanvasRenderer implements Renderer {
         height: number,
         color: string
       ): void {
+        const t = this.transform(x, y);
         this.context.fillStyle = color;
-        this.context.fillRect(x, y, width, height);
+        this.context.fillRect(t.x, t.y, width * t.s, height * t.s);
       }
 
       drawImage(
@@ -47,10 +62,11 @@ export class CanvasRenderer implements Renderer {
         width?: number,
         height?: number
       ): void {
+        const t = this.transform(x, y);
         if (width !== undefined && height !== undefined) {
-          this.context.drawImage(image, x, y, width, height);
+          this.context.drawImage(image, t.x, t.y, width * t.s, height * t.s);
         } else {
-          this.context.drawImage(image, x, y);
+          this.context.drawImage(image, t.x, t.y);
         }
       }
 

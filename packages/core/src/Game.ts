@@ -2,12 +2,14 @@ import type { Renderer } from "./Renderer.js";
 import type { Scene } from "./Scene.js";
 import type { Plugin } from "./Plugin.js";
 import { EventEmitter } from "./Events.js";
+import { Camera } from "./Camera.js";
 
 export interface GameOptions {
   renderer: Renderer;
   background?: string;
   maxDelta?: number;
   plugins?: Plugin[];
+  camera?: Camera;
 }
 
 export class Game {
@@ -22,6 +24,7 @@ export class Game {
 
   readonly events = new EventEmitter();
   private plugins: Plugin[] = [];
+  camera?: Camera;
 
   constructor(options: GameOptions) {
     if (!options?.renderer) {
@@ -30,6 +33,7 @@ export class Game {
     this.renderer = options.renderer;
     this.background = options.background ?? "#111827";
     this.maxDelta = options.maxDelta ?? 0.05;
+    this.camera = options.camera;
 
     for (const plugin of options.plugins ?? []) {
       this.use(plugin);
@@ -72,6 +76,7 @@ export class Game {
     this.events.emit("update", delta);
 
     this.renderer.clear(this.background);
+    (this.renderer as any).setCamera?.(this.camera);
     this.currentScene.render(this.renderer);
 
     this.frameId = requestAnimationFrame(this.loop);
