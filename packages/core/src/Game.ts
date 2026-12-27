@@ -1,10 +1,13 @@
 import type { Renderer } from "./Renderer.js";
 import type { Scene } from "./Scene.js";
+import type { Plugin } from "./Plugin.js";
+import { EventEmitter } from "./Events.js";
 
 export interface GameOptions {
   renderer: Renderer;
   background?: string;
   maxDelta?: number;
+  plugins?: Plugin[];
 }
 
 export class Game {
@@ -17,10 +20,23 @@ export class Game {
   private frameId = 0;
   private previousTime = 0;
 
+  readonly events = new EventEmitter();
+  private plugins: Plugin[] = [];
+
   constructor(options: GameOptions) {
     this.renderer = options.renderer;
     this.background = options.background ?? "#111827";
     this.maxDelta = options.maxDelta ?? 0.05;
+
+    for (const plugin of options.plugins ?? []) {
+      this.use(plugin);
+    }
+  }
+
+  use(plugin: Plugin): this {
+    this.plugins.push(plugin);
+    plugin.install(this);
+    return this;
   }
 
   start(scene: Scene): void {
@@ -32,6 +48,7 @@ export class Game {
     this.running = true;
     this.previousTime = 0;
 
+    this.events.emit("scene:start", scene);
     this.frameId = requestAnimationFrame(this.loop);
   }
 
@@ -46,6 +63,7 @@ export class Game {
     this.previousTime = time;
 
     this.currentScene.update(delta);
+    this.events.emit("update", delta);
 
     this.renderer.clear(this.background);
     this.currentScene.render(this.renderer);
@@ -58,6 +76,7 @@ export class Game {
     cancelAnimationFrame(this.frameId);
 
     this.currentScene?.destroy();
+    this.events.emit("scene:stop");
     this.currentScene = undefined;
   }
 
@@ -65,9 +84,14 @@ export class Game {
     this.currentScene?.destroy();
     this.currentScene = scene;
     this.currentScene.create();
+    this.events.emit("scene:change", scene);
   }
 
   get isRunning(): boolean {
     return this.running;
+  }
+
+  get rendererInstance(): Renderer {
+    return this.renderer;
   }
 }

@@ -8,3 +8,8 @@ export type { EntityOptions } from "./Entity.js";
 export { Component } from "./Component.js";
 
 export type { Renderer } from "./Renderer.js";
+
+export { EventEmitter } from "./Events.js";
+export type { EventHandler } from "./Events.js";
+
+export type { Plugin } from "./Plugin.js";
