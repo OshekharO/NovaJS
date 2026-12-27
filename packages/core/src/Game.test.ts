@@ -14,6 +14,7 @@ function fakeRenderer(): Renderer {
     clear() {},
     fillRect() {},
     drawImage() {},
+    drawText() {},
     resize() {},
     destroy() {},
   };

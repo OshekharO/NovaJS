@@ -20,6 +20,14 @@ export interface Renderer {
     height?: number
   ): void;
 
+  drawText(
+    text: string,
+    x: number,
+    y: number,
+    color?: string,
+    size?: number
+  ): void;
+
   resize(width: number, height: number): void;
 
   destroy(): void;

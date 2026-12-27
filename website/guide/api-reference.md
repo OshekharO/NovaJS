@@ -99,6 +99,7 @@ class EventEmitter {
 class CanvasRenderer implements Renderer {
   constructor(canvas, options?);
   setCamera(camera): void;
+  drawText(text, x, y, color?, size?): void;
   resize(width, height): void;
   destroy(): void;
 }

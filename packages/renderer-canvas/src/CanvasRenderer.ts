@@ -79,6 +79,21 @@ export class CanvasRenderer implements Renderer {
     }
   }
 
+  drawText(
+    text: string,
+    x: number,
+    y: number,
+    color: string = "#ffffff",
+    size: number = 16
+  ): void {
+    const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
+    const zoom = this.camera?.zoom ?? 1;
+    const t = this.transform(x, y);
+    this.context.fillStyle = color;
+    this.context.font = `${size * zoom * dpr}px sans-serif`;
+    this.context.fillText(text, t.x, t.y);
+  }
+
   resize(width: number, height: number): void {
     this.width = width;
     this.height = height;
