@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.1 (unreleased) — Developer APIs
+## 1.2.0 (unreleased) — Developer APIs
 - Shared error hierarchy (`NovaJSError`, `NovaJSEngineError`, `NovaJSNotFoundError`, `NovaJSInvalidStateError`) with stable error `code` and `cause`; integrated into `Game` argument validation.
 - Typed `EventEmitter<GameEvents>` (generic, type-safe handlers); exported `Handler`/`GameEvents` types.
 - `System` interface + `Game.addSystem/removeSystem/systemsList` (systems run before scenes); duplicate-name and already-running errors via `NovaJSInvalidStateError`.
