@@ -31,6 +31,28 @@ importers:
         specifier: ^6.0.0
         version: 6.4.6
 
+  examples/platformer:
+    dependencies:
+      '@novajs/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@novajs/input':
+        specifier: workspace:*
+        version: link:../../packages/input
+      '@novajs/math':
+        specifier: workspace:*
+        version: link:../../packages/math
+      '@novajs/physics':
+        specifier: workspace:*
+        version: link:../../packages/physics
+      '@novajs/renderer-canvas':
+        specifier: workspace:*
+        version: link:../../packages/renderer-canvas
+    devDependencies:
+      vite:
+        specifier: ^6.0.0
+        version: 6.4.6
+
   packages/animation: {}
 
   packages/assets: {}
@@ -38,6 +60,12 @@ importers:
   packages/audio: {}
 
   packages/core: {}
+
+  packages/debug:
+    dependencies:
+      '@novajs/core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/input:
     dependencies:

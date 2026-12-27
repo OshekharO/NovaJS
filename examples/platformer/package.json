@@ -1,0 +1,14 @@
+{
+  "name": "novajs-platformer",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite" },
+  "dependencies": {
+    "@novajs/core": "workspace:*",
+    "@novajs/renderer-canvas": "workspace:*",
+    "@novajs/math": "workspace:*",
+    "@novajs/physics": "workspace:*",
+    "@novajs/input": "workspace:*"
+  },
+  "devDependencies": { "vite": "^6.0.0" }
+}

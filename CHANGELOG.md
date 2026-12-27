@@ -1,0 +1,25 @@
+# Changelog
+
+## 0.5.0
+- Debug overlay package.
+- Platformer example template.
+
+## 0.4.0
+- Plugin system and event emitter.
+- Lifecycle events.
+
+## 0.3.0
+- Physics package (AABB collision, gravity).
+- Animation package (sprite animations).
+- Audio package (Web Audio player).
+
+## 0.2.0
+- Math package (Vector2, Rect).
+- Input package (keyboard + pointer).
+- Assets package (image/JSON loader).
+- Sprite rendering (drawImage).
+
+## 0.1.0
+- Initial core and renderer-canvas.
+- Game lifecycle, scenes, entities, components.
+- Hello-world example.
