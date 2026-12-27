@@ -169,6 +169,56 @@ class TweenManager {
 }
 ```
 
+## Input (`@novajs-engine/input`)
+```ts
+class Input {
+  constructor(target?: Window);
+  isDown(key: string): boolean;
+  wasPressed(key: string): boolean;
+  wasReleased(key: string): boolean;
+  readonly pointerPosition: { x: number; y: number };
+  readonly pointerDown: boolean;
+  endFrame(): void;
+}
+
+class GamepadInput {
+  constructor(index?: number);
+  readonly connected: boolean;
+  isDown(button: number): boolean;
+  axis(index: number): number;
+  readonly buttonCount: number;
+  readonly axisCount: number;
+}
+
+interface InputBinding {
+  type: "key" | "mouse" | "gamepad-button" | "gamepad-axis";
+  code: string;
+  threshold?: number;
+}
+
+class ActionMap {
+  constructor(input: Input, gamepad?: GamepadInput);
+  bind(action: string, ...bindings: InputBinding[]): void;
+  setBinding(action: string, ...bindings: InputBinding[]): void;
+  unbind(action: string, binding: InputBinding): void;
+  clear(action: string): void;
+  getBindings(action: string): InputBinding[];
+  isDown(action: string): boolean;
+  wasPressed(action: string): boolean;
+  wasReleased(action: string): boolean;
+  readonly actions: string[];
+}
+
+class RebindHelper {
+  readonly isActive: boolean;
+  readonly action: string;
+  start(action: string, onComplete: (action: string, binding: InputBinding) => void): void;
+  cancel(): void;
+  captureKey(key: string): void;
+  captureGamepadButton(button: number): void;
+}
+```
+
 ## Renderer (`@novajs-engine/renderer-canvas`)
 
 ```ts
