@@ -8,6 +8,7 @@ export default defineConfig({
     nav: [
       { text: "Guide", link: "/guide/introduction" },
       { text: "API", link: "/api" },
+      { text: "Plugins", link: "/guide/plugins" },
     ],
     sidebar: {
       "/guide/": [
@@ -22,6 +23,7 @@ export default defineConfig({
         { text: "Physics and Collisions", link: "/guide/physics-and-collisions" },
         { text: "Audio and Animation", link: "/guide/audio-and-animation" },
         { text: "Plugin Development", link: "/guide/plugin-development" },
+        { text: "Plugins", link: "/guide/plugins" },
         { text: "API Reference", link: "/guide/api-reference" },
         { text: "Migration Guides", link: "/guide/migration-guides" },
         { text: "Troubleshooting", link: "/guide/troubleshooting" },

@@ -130,6 +130,12 @@ importers:
 
   packages/audio: {}
 
+  packages/camera-follow:
+    dependencies:
+      '@novajs-engine/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/core: {}
 
   packages/create-novajs:
@@ -139,6 +145,12 @@ importers:
         version: 20.19.43
 
   packages/debug:
+    dependencies:
+      '@novajs-engine/core':
+        specifier: workspace:*
+        version: link:../core
+
+  packages/hud:
     dependencies:
       '@novajs-engine/core':
         specifier: workspace:*
@@ -171,6 +183,12 @@ importers:
         version: link:../math
 
   packages/renderer-canvas:
+    dependencies:
+      '@novajs-engine/core':
+        specifier: workspace:*
+        version: link:../core
+
+  packages/scene-fade:
     dependencies:
       '@novajs-engine/core':
         specifier: workspace:*
