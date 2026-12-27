@@ -12,5 +12,13 @@ export interface Renderer {
     color: string
   ): void;
 
+  drawImage(
+    image: CanvasImageSource,
+    x: number,
+    y: number,
+    width?: number,
+    height?: number
+  ): void;
+
   resize(width: number, height: number): void;
 }
