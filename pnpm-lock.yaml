@@ -53,6 +53,22 @@ importers:
         specifier: ^6.0.0
         version: 6.4.6
 
+  examples/shooter:
+    dependencies:
+      '@novajs/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@novajs/input':
+        specifier: workspace:*
+        version: link:../../packages/input
+      '@novajs/renderer-canvas':
+        specifier: workspace:*
+        version: link:../../packages/renderer-canvas
+    devDependencies:
+      vite:
+        specifier: ^6.0.0
+        version: 6.4.6
+
   packages/animation: {}
 
   packages/assets: {}

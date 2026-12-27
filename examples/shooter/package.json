@@ -1,0 +1,12 @@
+{
+  "name": "novajs-shooter",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite" },
+  "dependencies": {
+    "@novajs/core": "workspace:*",
+    "@novajs/renderer-canvas": "workspace:*",
+    "@novajs/input": "workspace:*"
+  },
+  "devDependencies": { "vite": "^6.0.0" }
+}
