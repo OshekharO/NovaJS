@@ -1,7 +1,7 @@
 import { defineConfig } from "vitepress";
 
 export default defineConfig({
-  base: "/NovaJS/",
+  base: "/",
   title: "NovaJS",
   description: "A modular 2D game engine for the web.",
   themeConfig: {
