@@ -16,6 +16,8 @@ const renderer = new CanvasRenderer(canvas, { width: 800, height: 600 });
 - **Responsive** — listens to `window.resize` and resizes to the canvas's client dimensions.
 - **Camera** — pass a `Camera` via `GameOptions.camera` for pan/zoom.
 - **Lifecycle** — call `destroy()` to remove event listeners.
+- **Render batching** — consecutive `fillRect` calls with the same color are batched into a single draw call automatically. Transparent colors (rgba) are drawn immediately to preserve alpha correctness.
+- **Flush** — `renderer.flush()` commits any batched commands. Called automatically by the game loop after each frame.
 
 ## Renderer Interface
 

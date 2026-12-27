@@ -10,10 +10,15 @@ class Game {
   start(scene: Scene): void;
   stop(): void;
   setScene(scene: Scene): void;
+  pushScene(scene: Scene): void;
+  popScene(): Scene | undefined;
   use(plugin: Plugin): this;
+  addPersistent(entity: Entity): this;
+  removePersistent(entity: Entity): this;
   readonly isRunning: boolean;
   readonly rendererInstance: Renderer;
   readonly events: EventEmitter;
+  readonly sceneStackSize: number;
 }
 ```
 
@@ -24,9 +29,13 @@ abstract class Scene {
   add(entity: Entity): Entity;
   remove(entity: Entity): void;
   create(): void;
+  onEnter(): void;
   update(delta: number): void;
   render(renderer: Renderer): void;
+  onExit(): void;
   destroy(): void;
+  toJSON(): { entities: any[] };
+  loadFromJSON(data: { entities?: any[] }): void;
 }
 ```
 
@@ -42,6 +51,8 @@ class Entity {
   update(delta: number): void;
   render(renderer: Renderer): void;
   destroy(): void;
+  toJSON(): { x, y, width, height, color, z };
+  static fromJSON(data): Entity;
 }
 ```
 
@@ -93,6 +104,22 @@ class EventEmitter {
 
 ## Renderer (`@novajs-engine/renderer-canvas`)
 
+### Renderer Interface
+
+```ts
+interface Renderer {
+  readonly width: number;
+  readonly height: number;
+  clear(color: string): void;
+  fillRect(x, y, width, height, color): void;
+  drawImage(image, x, y, width?, height?): void;
+  drawText(text, x, y, color?, size?): void;
+  flush(): void;
+  resize(width, height): void;
+  destroy(): void;
+}
+```
+
 ### CanvasRenderer
 
 ```ts
@@ -100,6 +127,7 @@ class CanvasRenderer implements Renderer {
   constructor(canvas, options?);
   setCamera(camera): void;
   drawText(text, x, y, color?, size?): void;
+  flush(): void;
   resize(width, height): void;
   destroy(): void;
 }
