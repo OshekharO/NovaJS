@@ -31,16 +31,17 @@ export class CanvasRenderer implements Renderer {
   }
 
   private transform(x: number, y: number): { x: number; y: number; s: number } {
+    const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
     const zoom = this.camera?.zoom ?? 1;
     const cx = this.camera?.x ?? 0;
     const cy = this.camera?.y ?? 0;
-    return { x: (x - cx) * zoom, y: (y - cy) * zoom, s: zoom };
+    return { x: (x - cx) * zoom * dpr, y: (y - cy) * zoom * dpr, s: zoom * dpr };
   }
 
   clear(color: string): void {
     this.context.setTransform(1, 0, 0, 1, 0, 0);
     this.context.fillStyle = color;
-    this.context.fillRect(0, 0, this.width, this.height);
+    this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
       fillRect(
@@ -73,7 +74,11 @@ export class CanvasRenderer implements Renderer {
       resize(width: number, height: number): void {
     this.width = width;
     this.height = height;
-    this.canvas.width = width;
-    this.canvas.height = height;
+    const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
+    this.canvas.style.width = this.width + "px";
+    this.canvas.style.height = this.height + "px";
+    this.canvas.width = Math.round(this.width * dpr);
+    this.canvas.height = Math.round(this.height * dpr);
+    this.context.setTransform(1, 0, 0, 1, 0, 0);
   }
 }
