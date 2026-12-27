@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 (unreleased) — Developer APIs
+- Shared error hierarchy (`NovaJSError`, `NovaJSEngineError`, `NovaJSNotFoundError`, `NovaJSInvalidStateError`) with stable error `code` and `cause`; integrated into `Game` argument validation.
+- Typed `EventEmitter<GameEvents>` (generic, type-safe handlers); exported `Handler`/`GameEvents` types.
+- `System` interface + `Game.addSystem/removeSystem/systemsList` (systems run before scenes); duplicate-name and already-running errors via `NovaJSInvalidStateError`.
+- `Plugin` lifecycle hooks: `onStart`, `onStop`, `onSceneChange`.
+- `Game.getDebugInfo()` + `GameOptions.debug` (verbose logging); `Scene.entityCount`; `Game.getScene()`.
+- `@novajs-engine/debug@1.2.0` — overlay now shows entity/system/camera counts, `setVerbose`, `logInfo`.
+- `@novajs-engine/core` re-exports `Renderer` type; test/build separation (tsconfig excludes tests); core/input vitest configs.
+
 ## 1.0.0
 - Stable API and semantic versioning.
 - All packages published to npm as `@novajs-engine/*`.

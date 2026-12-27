@@ -12,13 +12,54 @@ class Game {
   setScene(scene: Scene): void;
   pushScene(scene: Scene): void;
   popScene(): Scene | undefined;
+  getScene(): Scene | undefined;
   use(plugin: Plugin): this;
   addPersistent(entity: Entity): this;
   removePersistent(entity: Entity): this;
+  addSystem(system: System): this;
+  removeSystem(name: string): System | undefined;
+  readonly systemsList: Readonly<System[]>;
   readonly isRunning: boolean;
   readonly rendererInstance: Renderer;
-  readonly events: EventEmitter;
+  readonly events: EventEmitter<GameEvents>;
   readonly sceneStackSize: number;
+  getDebugInfo(): DebugInfo;
+}
+
+interface System {
+  name: string;
+  enabled?: boolean;
+  update(delta: number): void;
+}
+
+interface DebugInfo {
+  isRunning: boolean;
+  sceneCount: number;
+  entityCount: number;
+  persistentEntityCount: number;
+  systemCount: number;
+  pluginCount: number;
+  maxDelta: number;
+  background: string;
+  camera?: { x: number; y: number; zoom: number };
+}
+
+interface GameOptions {
+  renderer: Renderer;
+  background?: string;
+  maxDelta?: number;
+  plugins?: Plugin[];
+  camera?: Camera;
+  debug?: boolean;
+}
+
+interface GameEvents {
+  "update": [delta: number];
+  "scene:start": [scene: Scene];
+  "scene:change": [scene: Scene];
+  "scene:push": [scene: Scene];
+  "scene:pop": [scene: Scene];
+  "scene:stop": [];
 }
 ```
 
@@ -123,11 +164,43 @@ class Particle {
 ```
 
 ```ts
-class EventEmitter {
-  on(event, handler): () => void;
-  off(event, handler): void;
-  emit(event, ...args): void;
-  once(event, handler): void;
+class EventEmitter<T extends EventMap = EventMap> {
+  on<E extends keyof T>(event: E, handler: Handler<T[E]>): () => void;
+  off<E extends keyof T>(event: E, handler: Handler<T[E]>): void;
+  emit<E extends keyof T>(event: E, ...args: T[E]): void;
+  once<E extends keyof T>(event: E, handler: Handler<T[E]>): void;
+}
+
+interface Handler<TArgs extends unknown[] = unknown[]> (...args: TArgs) => void
+interface EventMap { [key: string]: unknown[] }
+```
+
+### Errors (`@novajs-engine/core`)
+
+All errors share a stable `code` for programmatic handling.
+
+```ts
+class NovaJSError extends Error {
+  code: string;
+  cause?: Error;
+}
+
+class NovaJSEngineError extends NovaJSError {}
+class NovaJSNotFoundError extends NovaJSError {}
+class NovaJSInvalidStateError extends NovaJSError {}
+```
+
+Common codes: `nova_engine_error`, `nova_not_found`, `nova_invalid_state`, `nova_missing_renderer`, `nova_missing_scene`, `nova_already_running`, `nova_duplicate_system`.
+
+### Plugin (`@novajs-engine/core`)
+
+```ts
+interface Plugin {
+  name: string;
+  install(game: Game): void;
+  onStart?(game: Game): void;
+  onStop?(game: Game): void;
+  onSceneChange?(game: Game, scene: Scene): void;
 }
 ```
 

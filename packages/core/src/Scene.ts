@@ -33,6 +33,10 @@ export abstract class Scene {
     }
   }
 
+  get entityCount(): number {
+    return this.entities.length;
+  }
+
   destroy(): void {
     for (const entity of this.entities) {
       entity.destroy();

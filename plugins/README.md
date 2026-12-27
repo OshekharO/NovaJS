@@ -6,7 +6,7 @@ This directory lists official and community-contributed plugins for NovaJS.
 
 | Plugin | Description | Version |
 |--------|-------------|---------|
-| `@novajs-engine/debug` | Debug overlay (fps, bounds, stats) | 1.1.0 |
+| `@novajs-engine/debug` | Debug overlay (fps, entity/system counts, camera, `getDebugInfo()`, verbose logging, `setVerbose`/`logInfo`) | 1.2.0 |
 | `@novajs-engine/camera-follow` | Smooth camera following for a target entity | 1.0.0 |
 | `@novajs-engine/hud` | Heads-up display text overlay (score, lives, etc.) | 1.0.0 |
 | `@novajs-engine/scene-fade` | Fade-in/fade-out scene transitions | 1.0.0 |
@@ -39,7 +39,27 @@ const myPlugin: Plugin = {
 const game = new Game({ renderer, plugins: [myPlugin] });
 ```
 
-Plugins can also be classes that implement the `Plugin` interface.
+Plugins can also be classes that implement the `Plugin` interface. Plugins support lifecycle hooks (`onStart`, `onStop`, `onSceneChange`) and can register `System`s that run every frame before scenes.
+
+## Plugin Lifecycle
+
+A plugin can implement optional hooks alongside `install`:
+
+- `onStart(game)` — after install
+- `onStop(game)` — when the game stops
+- `onSceneChange(game, scene)` — on every scene transition
+
+```ts
+const myPlugin: Plugin = {
+  name: "my-plugin",
+  install(game) {
+    game.addSystem({ name: "my-system", update: (dt) => { /* per-frame logic */ } });
+  },
+  onSceneChange(game, scene) {
+    console.log("scene ->", scene.constructor.name);
+  },
+};
+```
 
 ## Using a Plugin
 
