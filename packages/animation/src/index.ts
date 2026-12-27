@@ -40,3 +40,5 @@ export class SpriteAnimation {
   play() { this.playing = true; }
   stop() { this.playing = false; }
 }
+
+export { Animator, type AnimatorState, type Transition } from "./Animator.js";
