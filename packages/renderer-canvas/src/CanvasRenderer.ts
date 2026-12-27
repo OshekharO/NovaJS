@@ -7,10 +7,11 @@ export class CanvasRenderer implements Renderer {
   height: number;
 
   private camera: { x: number; y: number; zoom: number } | null = null;
+  private readonly onResize: () => void;
 
   constructor(
     private canvas: HTMLCanvasElement,
-    options: { width?: number; height?: number } = {}
+    options: { width?: number; height?: number; responsive?: boolean } = {}
   ) {
     this.width = options.width ?? 800;
     this.height = options.height ?? 600;
@@ -24,6 +25,13 @@ export class CanvasRenderer implements Renderer {
     this.context = context;
 
     this.resize(this.width, this.height);
+
+    if (options.responsive !== false) {
+      this.onResize = () => this.resize(this.canvas.clientWidth || this.width, this.canvas.clientHeight || this.height);
+      window.addEventListener("resize", this.onResize);
+    } else {
+      this.onResize = () => {};
+    }
   }
 
   setCamera(camera: { x: number; y: number; zoom: number } | null): void {
@@ -44,34 +52,34 @@ export class CanvasRenderer implements Renderer {
     this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
-      fillRect(
-        x: number,
-        y: number,
-        width: number,
-        height: number,
-        color: string
-      ): void {
-        const t = this.transform(x, y);
-        this.context.fillStyle = color;
-        this.context.fillRect(t.x, t.y, width * t.s, height * t.s);
-      }
+  fillRect(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    color: string
+  ): void {
+    const t = this.transform(x, y);
+    this.context.fillStyle = color;
+    this.context.fillRect(t.x, t.y, width * t.s, height * t.s);
+  }
 
-      drawImage(
-        image: CanvasImageSource,
-        x: number,
-        y: number,
-        width?: number,
-        height?: number
-      ): void {
-        const t = this.transform(x, y);
-        if (width !== undefined && height !== undefined) {
-          this.context.drawImage(image, t.x, t.y, width * t.s, height * t.s);
-        } else {
-          this.context.drawImage(image, t.x, t.y);
-        }
-      }
+  drawImage(
+    image: CanvasImageSource,
+    x: number,
+    y: number,
+    width?: number,
+    height?: number
+  ): void {
+    const t = this.transform(x, y);
+    if (width !== undefined && height !== undefined) {
+      this.context.drawImage(image, t.x, t.y, width * t.s, height * t.s);
+    } else {
+      this.context.drawImage(image, t.x, t.y);
+    }
+  }
 
-      resize(width: number, height: number): void {
+  resize(width: number, height: number): void {
     this.width = width;
     this.height = height;
     const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
@@ -80,5 +88,9 @@ export class CanvasRenderer implements Renderer {
     this.canvas.width = Math.round(this.width * dpr);
     this.canvas.height = Math.round(this.height * dpr);
     this.context.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  destroy(): void {
+    window.removeEventListener("resize", this.onResize);
   }
 }
