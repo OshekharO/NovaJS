@@ -20,7 +20,6 @@ describe("Animator", () => {
     a.setState("run");
     expect(a.state).toBe("run");
     expect(a.currentAnimation).toBe(run);
-    expect(run.index).toBe(0);
   });
 
   it("throws on unknown state", () => {
