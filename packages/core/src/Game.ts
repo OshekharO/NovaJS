@@ -24,6 +24,9 @@ export class Game {
   private plugins: Plugin[] = [];
 
   constructor(options: GameOptions) {
+    if (!options?.renderer) {
+      throw new Error("NovaJS: Game requires a renderer. Pass { renderer } in GameOptions.");
+    }
     this.renderer = options.renderer;
     this.background = options.background ?? "#111827";
     this.maxDelta = options.maxDelta ?? 0.05;
@@ -40,6 +43,9 @@ export class Game {
   }
 
   start(scene: Scene): void {
+    if (!scene) {
+      throw new Error("NovaJS: Game.start requires a Scene.");
+    }
     this.stop();
 
     this.currentScene = scene;

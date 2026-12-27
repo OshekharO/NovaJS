@@ -2,6 +2,9 @@
 
 ## 0.6.0 (in progress)
 - Added `create-novajs` scaffolding CLI with a starter template.
+- Hot reload provided via Vite in the starter template.
+- Added useful error messages in core Game (missing renderer/scene).
+- TypeScript and JavaScript examples available in `examples/`.
 
 ## 0.5.1 (unreleased)
 - Core: added lifecycle integration tests (scene transitions, entity/component cleanup).
