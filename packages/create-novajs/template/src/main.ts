@@ -26,3 +26,9 @@ class Player extends Entity {
 
 class MainScene extends Scene { player = new Player(); create() { this.add(this.player); } }
 game.start(new MainScene());
+
+if (import.meta.hot) {
+  import.meta.hot.accept(() => {
+    window.location.reload();
+  });
+}
