@@ -6,7 +6,7 @@
 - `System` interface + `Game.addSystem/removeSystem/systemsList` (systems run before scenes); duplicate-name and already-running errors via `NovaJSInvalidStateError`.
 - `Plugin` lifecycle hooks: `onStart`, `onStop`, `onSceneChange`.
 - `Game.getDebugInfo()` + `GameOptions.debug` (verbose logging); `Scene.entityCount`; `Game.getScene()`.
-- `@novajs-engine/debug@1.2.0` — overlay now shows entity/system/camera counts, `setVerbose`, `logInfo`.
+- `@novajs-engine/debug@1.2.1` — overlay now shows entity/system/camera counts, `setVerbose`, `logInfo`.
 - `@novajs-engine/core` re-exports `Renderer` type; test/build separation (tsconfig excludes tests); core/input vitest configs.
 
 ## 1.0.0

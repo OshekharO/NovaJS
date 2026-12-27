@@ -6,7 +6,7 @@ This directory lists official and community-contributed plugins for NovaJS.
 
 | Plugin | Description | Version |
 |--------|-------------|---------|
-| `@novajs-engine/debug` | Debug overlay (fps, entity/system counts, camera, `getDebugInfo()`, verbose logging, `setVerbose`/`logInfo`) | 1.2.0 |
+| `@novajs-engine/debug` | Debug overlay (fps, entity/system counts, camera, `getDebugInfo()`, verbose logging, `setVerbose`/`logInfo`) | 1.2.1 |
 | `@novajs-engine/camera-follow` | Smooth camera following for a target entity | 1.0.0 |
 | `@novajs-engine/hud` | Heads-up display text overlay (score, lives, etc.) | 1.0.0 |
 | `@novajs-engine/scene-fade` | Fade-in/fade-out scene transitions | 1.0.0 |
