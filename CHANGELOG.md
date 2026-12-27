@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+- Stable API and semantic versioning.
+- All packages published to npm as `@novajs-engine/*`.
+- Complete documentation website.
+- Migration guide available.
+- Performance benchmarks.
+
 ## 0.9.0 (in progress)
 - Performance benchmarks (core, physics).
 - Security/dependency audit clean (pnpm audit).
