@@ -22,13 +22,13 @@ export abstract class Scene {
   onExit(): void {}
 
   update(delta: number): void {
-    for (const entity of [...this.entities].sort((a, b) => a.z - b.z)) {
+    for (const entity of [...this.entities].sort((a, b) => a.layer - b.layer || a.z - b.z)) {
       entity.update(delta);
     }
   }
 
   render(renderer: RendererLike): void {
-    for (const entity of [...this.entities].sort((a, b) => a.z - b.z)) {
+    for (const entity of [...this.entities].sort((a, b) => a.layer - b.layer || a.z - b.z)) {
       entity.render(renderer);
     }
   }

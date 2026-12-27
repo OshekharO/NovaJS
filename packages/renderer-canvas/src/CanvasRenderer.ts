@@ -8,6 +8,7 @@ export class CanvasRenderer implements Renderer {
 
   private camera: { x: number; y: number; zoom: number } | null = null;
   private readonly onResize: () => void;
+  private resolutionScale = 1;
 
   // Render batching state
   private batchColor: string | null = null;
@@ -36,10 +37,11 @@ export class CanvasRenderer implements Renderer {
 
   constructor(
     private canvas: HTMLCanvasElement,
-    options: { width?: number; height?: number; responsive?: boolean } = {}
+    options: { width?: number; height?: number; responsive?: boolean; resolutionScale?: number } = {}
   ) {
     this.width = options.width ?? 800;
     this.height = options.height ?? 600;
+    this.resolutionScale = options.resolutionScale ?? 1;
 
     const context = canvas.getContext("2d");
 
@@ -64,7 +66,7 @@ export class CanvasRenderer implements Renderer {
   }
 
   private transform(x: number, y: number): { x: number; y: number; s: number } {
-    const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
+    const dpr = ((typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1) * this.resolutionScale;
     const zoom = this.camera?.zoom ?? 1;
     const cx = this.camera?.x ?? 0;
     const cy = this.camera?.y ?? 0;
@@ -130,7 +132,7 @@ export class CanvasRenderer implements Renderer {
     size: number = 16
   ): void {
     this.flushBatch();
-    const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
+    const dpr = ((typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1) * this.resolutionScale;
     const zoom = this.camera?.zoom ?? 1;
     const t = this.transform(x, y);
     this.context.fillStyle = color;
@@ -142,7 +144,7 @@ export class CanvasRenderer implements Renderer {
     this.flushBatch();
     this.width = width;
     this.height = height;
-    const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
+    const dpr = ((typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1) * this.resolutionScale;
     this.canvas.style.width = this.width + "px";
     this.canvas.style.height = this.height + "px";
     this.canvas.width = Math.round(this.width * dpr);

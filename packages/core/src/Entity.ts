@@ -7,6 +7,7 @@ export interface EntityOptions {
   height?: number;
   color?: string;
   z?: number;
+  layer?: number;
 }
 
 interface RendererLike {
@@ -20,6 +21,7 @@ export class Entity {
   height: number;
   color: string;
   z: number;
+  layer: number;
 
   private components: Component[] = [];
 
@@ -30,6 +32,7 @@ export class Entity {
     this.height = options.height ?? 32;
     this.color = options.color ?? "#ffffff";
     this.z = options.z ?? 0;
+    this.layer = options.layer ?? 0;
   }
 
   addComponent<T extends Component>(component: T): T {
@@ -67,7 +70,7 @@ export class Entity {
     this.components = [];
   }
 
-  toJSON(): { x: number; y: number; width: number; height: number; color: string; z: number } {
+  toJSON(): { x: number; y: number; width: number; height: number; color: string; z: number; layer: number } {
     return {
       x: this.x,
       y: this.y,
@@ -75,10 +78,11 @@ export class Entity {
       height: this.height,
       color: this.color,
       z: this.z,
+      layer: this.layer,
     };
   }
 
-  static fromJSON(data: Partial<{ x: number; y: number; width: number; height: number; color: string; z: number }>): Entity {
+  static fromJSON(data: Partial<{ x: number; y: number; width: number; height: number; color: string; z: number; layer: number }>): Entity {
     return new Entity({
       x: data.x,
       y: data.y,
@@ -86,6 +90,7 @@ export class Entity {
       height: data.height,
       color: data.color,
       z: data.z,
+      layer: data.layer,
     });
   }
 }

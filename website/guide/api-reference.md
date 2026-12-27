@@ -72,8 +72,12 @@ abstract class Component {
 
 ```ts
 class Camera {
-  x: number; y: number; zoom: number;
+  x: number; y: number; zoom: number; rotation: number;
+  viewportWidth: number; viewportHeight: number;
   constructor(x?, y?, zoom?);
+  setBounds(x, y, w, h): void;
+  clearBounds(): void;
+  follow(targetX, targetY, smoothing?): void;
   worldToScreen(x, y): { x, y };
 }
 ```
@@ -124,7 +128,7 @@ interface Renderer {
 
 ```ts
 class CanvasRenderer implements Renderer {
-  constructor(canvas, options?);
+  constructor(canvas, options?); // options: width, height, responsive, resolutionScale
   setCamera(camera): void;
   drawText(text, x, y, color?, size?): void;
   flush(): void;
