@@ -61,6 +61,34 @@ importers:
         specifier: ^6.4.4
         version: 6.4.6(@types/node@20.19.43)
 
+  examples/platformer-complete:
+    dependencies:
+      '@novajs-engine/assets':
+        specifier: workspace:*
+        version: link:../../packages/assets
+      '@novajs-engine/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@novajs-engine/input':
+        specifier: workspace:*
+        version: link:../../packages/input
+      '@novajs-engine/math':
+        specifier: workspace:*
+        version: link:../../packages/math
+      '@novajs-engine/particles':
+        specifier: workspace:*
+        version: link:../../packages/particles
+      '@novajs-engine/physics':
+        specifier: workspace:*
+        version: link:../../packages/physics
+      '@novajs-engine/renderer-canvas':
+        specifier: workspace:*
+        version: link:../../packages/renderer-canvas
+    devDependencies:
+      vite:
+        specifier: ^6.4.4
+        version: 6.4.6(@types/node@20.19.43)
+
   examples/shooter:
     dependencies:
       '@novajs-engine/core':
