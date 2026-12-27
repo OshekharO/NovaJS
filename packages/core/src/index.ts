@@ -13,5 +13,6 @@ export { EventEmitter } from "./Events.js";
 export type { EventHandler } from "./Events.js";
 
 export { Camera } from "./Camera.js";
+export { Tilemap } from "./Tilemap.js";
 
 export type { Plugin } from "./Plugin.js";
