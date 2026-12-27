@@ -1,4 +1,4 @@
-import type { Game } from "@oshekharo/core";
+import type { Game } from "@novajs-engine/core";
 
 export class DebugOverlay {
   private fps = 0;

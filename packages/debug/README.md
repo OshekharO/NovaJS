@@ -1,15 +1,15 @@
-# @oshekharo/debug
+# @novajs-engine/debug
 
 Debug overlay (FPS) for NovaJS.
 
 ## Install
 ```bash
-npm install @oshekharo/debug
+npm install @novajs-engine/debug
 ```
 
 ## Usage
 ```ts
-import { DebugOverlay } from "@oshekharo/debug";
+import { DebugOverlay } from "@novajs-engine/debug";
 const debug = new DebugOverlay();
 debug.attach(game);
 ```

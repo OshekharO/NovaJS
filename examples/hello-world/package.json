@@ -6,8 +6,8 @@
     "dev": "vite"
   },
   "dependencies": {
-    "@oshekharo/core": "workspace:*",
-    "@oshekharo/renderer-canvas": "workspace:*"
+    "@novajs-engine/core": "workspace:*",
+    "@novajs-engine/renderer-canvas": "workspace:*"
   },
   "devDependencies": {
     "vite": "^6.0.0"

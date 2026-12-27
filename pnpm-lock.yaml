@@ -20,10 +20,10 @@ importers:
 
   examples/hello-world:
     dependencies:
-      '@oshekharo/core':
+      '@novajs-engine/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@oshekharo/renderer-canvas':
+      '@novajs-engine/renderer-canvas':
         specifier: workspace:*
         version: link:../../packages/renderer-canvas
     devDependencies:
@@ -33,19 +33,19 @@ importers:
 
   examples/platformer:
     dependencies:
-      '@oshekharo/core':
+      '@novajs-engine/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@oshekharo/input':
+      '@novajs-engine/input':
         specifier: workspace:*
         version: link:../../packages/input
-      '@oshekharo/math':
+      '@novajs-engine/math':
         specifier: workspace:*
         version: link:../../packages/math
-      '@oshekharo/physics':
+      '@novajs-engine/physics':
         specifier: workspace:*
         version: link:../../packages/physics
-      '@oshekharo/renderer-canvas':
+      '@novajs-engine/renderer-canvas':
         specifier: workspace:*
         version: link:../../packages/renderer-canvas
     devDependencies:
@@ -55,13 +55,13 @@ importers:
 
   examples/shooter:
     dependencies:
-      '@oshekharo/core':
+      '@novajs-engine/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@oshekharo/input':
+      '@novajs-engine/input':
         specifier: workspace:*
         version: link:../../packages/input
-      '@oshekharo/renderer-canvas':
+      '@novajs-engine/renderer-canvas':
         specifier: workspace:*
         version: link:../../packages/renderer-canvas
     devDependencies:
@@ -79,13 +79,13 @@ importers:
 
   packages/debug:
     dependencies:
-      '@oshekharo/core':
+      '@novajs-engine/core':
         specifier: workspace:*
         version: link:../core
 
   packages/input:
     dependencies:
-      '@oshekharo/core':
+      '@novajs-engine/core':
         specifier: workspace:*
         version: link:../core
 
@@ -93,16 +93,16 @@ importers:
 
   packages/physics:
     dependencies:
-      '@oshekharo/core':
+      '@novajs-engine/core':
         specifier: workspace:*
         version: link:../core
-      '@oshekharo/math':
+      '@novajs-engine/math':
         specifier: workspace:*
         version: link:../math
 
   packages/renderer-canvas:
     dependencies:
-      '@oshekharo/core':
+      '@novajs-engine/core':
         specifier: workspace:*
         version: link:../core
 

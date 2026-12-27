@@ -1,4 +1,4 @@
-import { Vector2 } from "@oshekharo/math";
+import { Vector2 } from "@novajs-engine/math";
 
 export interface Body {
   position: Vector2;

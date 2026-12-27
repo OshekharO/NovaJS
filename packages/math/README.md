@@ -1,14 +1,14 @@
-# @oshekharo/math
+# @novajs-engine/math
 
 Vector2 and Rect utilities for NovaJS.
 
 ## Install
 ```bash
-npm install @oshekharo/math
+npm install @novajs-engine/math
 ```
 
 ## Usage
 ```ts
-import { Vector2, Rect } from "@oshekharo/math";
+import { Vector2, Rect } from "@novajs-engine/math";
 const v = new Vector2(3, 4);
 ```

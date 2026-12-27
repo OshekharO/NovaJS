@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": { "dev": "vite" },
   "dependencies": {
-    "@oshekharo/core": "workspace:*",
-    "@oshekharo/renderer-canvas": "workspace:*",
-    "@oshekharo/input": "workspace:*"
+    "@novajs-engine/core": "workspace:*",
+    "@novajs-engine/renderer-canvas": "workspace:*",
+    "@novajs-engine/input": "workspace:*"
   },
   "devDependencies": { "vite": "^6.0.0" }
 }

@@ -1,10 +1,10 @@
 {
-  "name": "@oshekharo/debug",
-  "version": "1.0.1",
+  "name": "@novajs-engine/debug",
+  "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
   "scripts": { "build": "tsc -p tsconfig.json" },
-  "dependencies": { "@oshekharo/core": "workspace:*" }
+  "dependencies": { "@novajs-engine/core": "workspace:*" }
 }

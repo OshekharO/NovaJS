@@ -1,5 +1,5 @@
-import { Game, Scene, Entity } from "@oshekharo/core";
-import { CanvasRenderer } from "@oshekharo/renderer-canvas";
+import { Game, Scene, Entity } from "@novajs-engine/core";
+import { CanvasRenderer } from "@novajs-engine/renderer-canvas";
 
 const canvas = document.querySelector("canvas");
 

@@ -1,6 +1,6 @@
 {
-  "name": "@oshekharo/core",
-  "version": "1.0.1",
+  "name": "@novajs-engine/core",
+  "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

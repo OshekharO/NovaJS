@@ -1,15 +1,15 @@
-# @oshekharo/input
+# @novajs-engine/input
 
 Keyboard and pointer input handling for NovaJS.
 
 ## Install
 ```bash
-npm install @oshekharo/input
+npm install @novajs-engine/input
 ```
 
 ## Usage
 ```ts
-import { Input } from "@oshekharo/input";
+import { Input } from "@novajs-engine/input";
 const input = new Input();
 if (input.isDown("a")) player.x -= speed * delta;
 ```
