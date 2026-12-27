@@ -1,3 +1,14 @@
-# renderer-canvas
+# @oshekharo/renderer-canvas
 
-Part of NovaJS. See https://github.com/OshekharO/NovaJS
+Canvas 2D renderer for NovaJS. Implements the `Renderer` interface.
+
+## Install
+```bash
+npm install @oshekharo/renderer-canvas
+```
+
+## Usage
+```ts
+import { CanvasRenderer } from "@oshekharo/renderer-canvas";
+const renderer = new CanvasRenderer(canvas, { width: 800, height: 600 });
+```
