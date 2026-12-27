@@ -19,13 +19,13 @@ export abstract class Scene {
   create(): void {}
 
   update(delta: number): void {
-    for (const entity of this.entities) {
+    for (const entity of [...this.entities].sort((a, b) => a.z - b.z)) {
       entity.update(delta);
     }
   }
 
   render(renderer: RendererLike): void {
-    for (const entity of this.entities) {
+    for (const entity of [...this.entities].sort((a, b) => a.z - b.z)) {
       entity.render(renderer);
     }
   }

@@ -6,6 +6,7 @@ export interface EntityOptions {
   width?: number;
   height?: number;
   color?: string;
+  z?: number;
 }
 
 interface RendererLike {
@@ -18,6 +19,7 @@ export class Entity {
   width: number;
   height: number;
   color: string;
+  z: number;
 
   private components: Component[] = [];
 
@@ -27,6 +29,7 @@ export class Entity {
     this.width = options.width ?? 32;
     this.height = options.height ?? 32;
     this.color = options.color ?? "#ffffff";
+    this.z = options.z ?? 0;
   }
 
   addComponent<T extends Component>(component: T): T {
