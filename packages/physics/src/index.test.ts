@@ -1,19 +1,34 @@
 import { describe, it, expect } from "vitest";
-import { Physics, type Body } from "./index.js";
 import { Vector2 } from "@novajs-engine/math";
+import { Physics, aabbOverlap } from "./index.js";
+
+describe("aabbOverlap", () => {
+  it("detects overlap", () => {
+    const a = { position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, width: 10, height: 10 };
+    const b = { position: { x: 5, y: 5 }, velocity: { x: 0, y: 0 }, width: 10, height: 10 };
+    expect(aabbOverlap(a as any, b as any)).toBe(true);
+  });
+  it("returns false when separated", () => {
+    const a = { position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, width: 10, height: 10 };
+    const b = { position: { x: 20, y: 20 }, velocity: { x: 0, y: 0 }, width: 10, height: 10 };
+    expect(aabbOverlap(a as any, b as any)).toBe(false);
+  });
+});
 
 describe("Physics", () => {
   it("applies gravity", () => {
     const p = new Physics();
-    const body: Body = { position: new Vector2(0, 0), velocity: new Vector2(0, 0), width: 10, height: 10 };
-    p.update(body, 1);
-    expect(body.velocity.y).toBeGreaterThan(0);
-    expect(body.position.y).toBeGreaterThan(0);
+    const body = { position: new Vector2(0, 0), velocity: new Vector2(0, 0), width: 10, height: 10 };
+    p.update(body as any, 0.1);
+    expect(body.velocity.y).toBeCloseTo(98, 5);
+    expect(body.position.y).toBeCloseTo(9.8, 5);
   });
-  it("detects aabb overlap", () => {
+  it("resolveCollision pushes out", () => {
     const p = new Physics();
-    const a: Body = { position: new Vector2(0, 0), velocity: new Vector2(0, 0), width: 10, height: 10 };
-    const b: Body = { position: new Vector2(5, 5), velocity: new Vector2(0, 0), width: 10, height: 10 };
-    expect(p.resolveCollision(a, b)).toBe(true);
+    const a = { position: { x: 0, y: 0 }, velocity: { x: 5, y: 0 }, width: 10, height: 10 };
+    const b = { position: { x: 5, y: 0 }, velocity: { x: 0, y: 0 }, width: 10, height: 10 };
+    const hit = p.resolveCollision(a as any, b as any);
+    expect(hit).toBe(true);
+    expect(a.velocity.x).toBe(0);
   });
 });
