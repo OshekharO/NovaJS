@@ -36,4 +36,15 @@ export abstract class Scene {
     }
     this.entities = [];
   }
+
+  toJSON(): { entities: ReturnType<Entity["toJSON"]>[] } {
+    return { entities: this.entities.map((e) => e.toJSON()) };
+  }
+
+  loadFromJSON(data: { entities?: any[] }): void {
+    this.entities = [];
+    for (const e of data.entities ?? []) {
+      this.add(Entity.fromJSON(e));
+    }
+  }
 }

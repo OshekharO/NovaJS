@@ -9,6 +9,31 @@ export class CanvasRenderer implements Renderer {
   private camera: { x: number; y: number; zoom: number } | null = null;
   private readonly onResize: () => void;
 
+  // Render batching state
+  private batchColor: string | null = null;
+  private hasBatch = false;
+
+  private isTransparent(color: string): boolean {
+    const c = color.toLowerCase();
+    if (c.includes("rgba")) {
+      const m = c.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/);
+      if (m && parseFloat(m[1]) < 1) return true;
+    }
+    if (/^#[0-9a-f]{8}$/i.test(color)) {
+      const alpha = parseInt(color.slice(7, 9), 16);
+      if (alpha < 255) return true;
+    }
+    return c === "transparent";
+  }
+
+  private flushBatch(): void {
+    if (this.hasBatch) {
+      this.context.fill();
+      this.hasBatch = false;
+      this.batchColor = null;
+    }
+  }
+
   constructor(
     private canvas: HTMLCanvasElement,
     options: { width?: number; height?: number; responsive?: boolean } = {}
@@ -47,9 +72,11 @@ export class CanvasRenderer implements Renderer {
   }
 
   clear(color: string): void {
+    this.flushBatch();
     this.context.setTransform(1, 0, 0, 1, 0, 0);
     this.context.fillStyle = color;
     this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    this.batchColor = null;
   }
 
   fillRect(
@@ -60,8 +87,23 @@ export class CanvasRenderer implements Renderer {
     color: string
   ): void {
     const t = this.transform(x, y);
-    this.context.fillStyle = color;
-    this.context.fillRect(t.x, t.y, width * t.s, height * t.s);
+
+    // Transparent colors cannot be batched (order/alpha matters).
+    if (this.isTransparent(color)) {
+      this.flushBatch();
+      this.context.fillStyle = color;
+      this.context.fillRect(t.x, t.y, width * t.s, height * t.s);
+      return;
+    }
+
+    if (this.batchColor !== color) {
+      this.flushBatch();
+      this.batchColor = color;
+      this.context.fillStyle = color;
+      this.context.beginPath();
+    }
+    this.context.rect(t.x, t.y, width * t.s, height * t.s);
+    this.hasBatch = true;
   }
 
   drawImage(
@@ -71,6 +113,7 @@ export class CanvasRenderer implements Renderer {
     width?: number,
     height?: number
   ): void {
+    this.flushBatch();
     const t = this.transform(x, y);
     if (width !== undefined && height !== undefined) {
       this.context.drawImage(image, t.x, t.y, width * t.s, height * t.s);
@@ -86,6 +129,7 @@ export class CanvasRenderer implements Renderer {
     color: string = "#ffffff",
     size: number = 16
   ): void {
+    this.flushBatch();
     const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
     const zoom = this.camera?.zoom ?? 1;
     const t = this.transform(x, y);
@@ -95,6 +139,7 @@ export class CanvasRenderer implements Renderer {
   }
 
   resize(width: number, height: number): void {
+    this.flushBatch();
     this.width = width;
     this.height = height;
     const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1;
@@ -103,9 +148,15 @@ export class CanvasRenderer implements Renderer {
     this.canvas.width = Math.round(this.width * dpr);
     this.canvas.height = Math.round(this.height * dpr);
     this.context.setTransform(1, 0, 0, 1, 0, 0);
+    this.batchColor = null;
+  }
+
+  flush(): void {
+    this.flushBatch();
   }
 
   destroy(): void {
+    this.flushBatch();
     window.removeEventListener("resize", this.onResize);
   }
 }

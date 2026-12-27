@@ -78,6 +78,7 @@ export class Game {
     this.renderer.clear(this.background);
     (this.renderer as any).setCamera?.(this.camera);
     this.currentScene.render(this.renderer);
+    this.renderer.flush();
 
     this.frameId = requestAnimationFrame(this.loop);
   };

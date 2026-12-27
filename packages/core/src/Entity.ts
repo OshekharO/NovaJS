@@ -66,4 +66,26 @@ export class Entity {
     }
     this.components = [];
   }
+
+  toJSON(): { x: number; y: number; width: number; height: number; color: string; z: number } {
+    return {
+      x: this.x,
+      y: this.y,
+      width: this.width,
+      height: this.height,
+      color: this.color,
+      z: this.z,
+    };
+  }
+
+  static fromJSON(data: Partial<{ x: number; y: number; width: number; height: number; color: string; z: number }>): Entity {
+    return new Entity({
+      x: data.x,
+      y: data.y,
+      width: data.width,
+      height: data.height,
+      color: data.color,
+      z: data.z,
+    });
+  }
 }

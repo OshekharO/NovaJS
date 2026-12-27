@@ -31,4 +31,7 @@ export interface Renderer {
   resize(width: number, height: number): void;
 
   destroy(): void;
+
+  // Flush any batched draw commands to the canvas.
+  flush(): void;
 }
