@@ -12,7 +12,6 @@ const particles = new ParticleSystem();
 
 let totalScore = 0;
 
-// ---------- Menu Scene ----------
 class MenuScene extends Scene {
   create() {}
   update(delta: number): void {
@@ -23,6 +22,7 @@ class MenuScene extends Scene {
     input.endFrame();
   }
   render(r: any): void {
+    camera.x = 0;
     r.fillRect(0, 0, 800, 600, "#0f172a");
     r.drawText("NOVAJS DEMO", 280, 220, "#4ade80", 48);
     r.drawText("Press SPACE to start", 290, 320, "#94a3b8", 20);
@@ -30,7 +30,6 @@ class MenuScene extends Scene {
   }
 }
 
-// ---------- Level Scene ----------
 class LevelScene extends Scene {
   level: number;
   player: any;
@@ -120,21 +119,23 @@ class LevelScene extends Scene {
     r.fillRect(this.goal.x, this.goal.y, this.goal.w, this.goal.h, "#22c55e");
     if (this.alive) r.fillRect(this.player.x, this.player.y, this.player.w, this.player.h, this.player.color);
     particles.render(r);
-    r.drawText(`Level ${this.level}`, 10, 24, "#fff", 18);
-    r.drawText(`Score: ${this.score}`, 10, 48, "#fbbf24", 16);
-    r.drawText(`Lives: ${this.lives}`, 10, 68, "#4ade80", 16);
+    const cx = camera.x;
+    r.drawText(`Level ${this.level}`, 10 + cx, 24, "#fff", 18);
+    r.drawText(`Score: ${this.score}`, 10 + cx, 48, "#fbbf24", 16);
+    r.drawText(`Lives: ${this.lives}`, 10 + cx, 68, "#4ade80", 16);
   }
 }
 
-// ---------- Win Scene ----------
 class WinScene extends Scene {
   create() {}
   update(delta: number): void {
+    camera.x = 0;
     particles.update(delta);
     if (input.wasPressed(" ") || input.wasPressed("enter")) { totalScore = 0; game.setScene(new MenuScene()); }
     input.endFrame();
   }
   render(r: any): void {
+    camera.x = 0;
     r.fillRect(0, 0, 800, 600, "#0f172a");
     r.drawText("YOU WIN!", 300, 240, "#22c55e", 48);
     r.drawText(`Total Score: ${totalScore}`, 300, 320, "#fbbf24", 24);
@@ -143,16 +144,17 @@ class WinScene extends Scene {
   }
 }
 
-// ---------- Game Over Scene ----------
 class GameOverScene extends Scene {
   score: number;
   constructor(score: number) { super(); this.score = score; }
   create() {}
   update(delta: number): void {
+    camera.x = 0;
     if (input.wasPressed(" ") || input.wasPressed("enter")) { totalScore = 0; game.setScene(new MenuScene()); }
     input.endFrame();
   }
   render(r: any): void {
+    camera.x = 0;
     r.fillRect(0, 0, 800, 600, "#0f172a");
     r.drawText("GAME OVER", 280, 240, "#ef4444", 48);
     r.drawText(`Score: ${this.score}`, 320, 320, "#fbbf24", 24);
