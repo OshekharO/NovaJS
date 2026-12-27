@@ -38,3 +38,5 @@ export class Input {
     this.released.clear();
   }
 }
+
+export { GamepadInput } from "./Gamepad.js";
