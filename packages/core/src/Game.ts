@@ -75,8 +75,9 @@ export class Game {
     this.running = false;
     cancelAnimationFrame(this.frameId);
 
+    const hadScene = !!this.currentScene;
     this.currentScene?.destroy();
-    this.events.emit("scene:stop");
+    if (hadScene) this.events.emit("scene:stop");
     this.currentScene = undefined;
   }
 
