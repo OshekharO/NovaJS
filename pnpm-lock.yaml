@@ -31,7 +31,11 @@ importers:
         specifier: ^6.0.0
         version: 6.4.6
 
+  packages/animation: {}
+
   packages/assets: {}
+
+  packages/audio: {}
 
   packages/core: {}
 
@@ -42,6 +46,15 @@ importers:
         version: link:../core
 
   packages/math: {}
+
+  packages/physics:
+    dependencies:
+      '@novajs/core':
+        specifier: workspace:*
+        version: link:../core
+      '@novajs/math':
+        specifier: workspace:*
+        version: link:../math
 
   packages/renderer-canvas:
     dependencies:
