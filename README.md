@@ -1,5 +1,7 @@
 # NovaJS
 
+![NovaJS Banner](docs/logo.png "NovaJS Banner")
+
 A modular, TypeScript-first 2D game engine for the web.
 
 Simple enough to create your first game in minutes. Powerful enough to build complete 2D games.
