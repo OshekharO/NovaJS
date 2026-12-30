@@ -88,8 +88,14 @@ export class Tween<Obj extends object> {
   update(delta: number): boolean {
     if (this.completed) return true;
     if (this.delayRemaining > 0) {
+      // Account for the whole delay, not just the part that fits in this frame:
+      // the overflow past the delay should advance the tween, not be discarded
+      // or over-counted as elapsed.
+      const pending = this.delayRemaining;
       this.delayRemaining -= delta;
       if (this.delayRemaining > 0) return false;
+      delta -= pending;
+      this.delayRemaining = 0;
     }
 
     this.elapsed += delta;
