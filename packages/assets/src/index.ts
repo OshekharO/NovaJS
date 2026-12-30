@@ -16,6 +16,7 @@ export class Assets {
   async loadJson(src: string): Promise<any> {
     if (this.cache.has(src)) return this.cache.get(src);
     const res = await fetch(src);
+    if (!res.ok) throw new Error(`Assets: failed to load JSON "${src}" (${res.status}).`);
     const data = await res.json();
     this.cache.set(src, data);
     return data;
