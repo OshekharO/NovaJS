@@ -80,6 +80,8 @@ npm install @novajs-engine/core @novajs-engine/renderer-canvas @novajs-engine/in
 
 - 📖 [Docs site](https://nova.js.org) — guides, tutorials, API reference.
 - [Getting Started](website/guide/getting-started.md) · [Your First Game](website/guide/your-first-game.md) · [API Reference](website/guide/api-reference.md)
+- [LLM Guide](LLM_GUIDE.md) — how to build games with NovaJS (for LLMs/agents).
+- [LLM Contributing Guide](LLM_CONTRIBUTING.md) — contribution rules for LLMs/agents.
 
 ## Examples
 
