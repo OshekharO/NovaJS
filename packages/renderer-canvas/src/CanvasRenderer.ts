@@ -14,17 +14,24 @@ export class CanvasRenderer implements Renderer {
   private batchColor: string | null = null;
   private hasBatch = false;
 
+  private transparentCache = new Map<string, boolean>();
+
   private isTransparent(color: string): boolean {
+    const cached = this.transparentCache.get(color);
+    if (cached !== undefined) return cached;
     const c = color.toLowerCase();
+    let result = false;
     if (c.includes("rgba")) {
       const m = c.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/);
-      if (m && parseFloat(m[1]) < 1) return true;
+      if (m && parseFloat(m[1]) < 1) result = true;
     }
-    if (/^#[0-9a-f]{8}$/i.test(color)) {
+    if (!result && /^#[0-9a-f]{8}$/i.test(color)) {
       const alpha = parseInt(color.slice(7, 9), 16);
-      if (alpha < 255) return true;
+      if (alpha < 255) result = true;
     }
-    return c === "transparent";
+    if (!result && c === "transparent") result = true;
+    this.transparentCache.set(color, result);
+    return result;
   }
 
   private flushBatch(): void {
@@ -65,12 +72,18 @@ export class CanvasRenderer implements Renderer {
     this.camera = camera;
   }
 
+  private transformResult = { x: 0, y: 0, s: 1 };
+
   private transform(x: number, y: number): { x: number; y: number; s: number } {
     const dpr = ((typeof window !== "undefined" ? window.devicePixelRatio : 1) || 1) * this.resolutionScale;
     const zoom = this.camera?.zoom ?? 1;
     const cx = this.camera?.x ?? 0;
     const cy = this.camera?.y ?? 0;
-    return { x: (x - cx) * zoom * dpr, y: (y - cy) * zoom * dpr, s: zoom * dpr };
+    const r = this.transformResult;
+    r.x = (x - cx) * zoom * dpr;
+    r.y = (y - cy) * zoom * dpr;
+    r.s = zoom * dpr;
+    return r;
   }
 
   clear(color: string): void {
@@ -159,6 +172,8 @@ export class CanvasRenderer implements Renderer {
 
   destroy(): void {
     this.flushBatch();
-    window.removeEventListener("resize", this.onResize);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("resize", this.onResize);
+    }
   }
 }
