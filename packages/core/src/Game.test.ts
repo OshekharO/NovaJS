@@ -129,6 +129,53 @@ describe("Scene", () => {
     s.destroy();
     expect((s as any).entities).toHaveLength(0);
   });
+
+  it("sorts by layer then z (update order via component spies)", () => {
+    const order: number[] = [];
+    class Rec extends Component {
+      update() { order.push(this.entity.z); }
+    }
+    const s = new (class extends Scene {})();
+    const e5 = new Entity({ z: 5 }); e5.addComponent(new Rec());
+    const e1 = new Entity({ z: 1 }); e1.addComponent(new Rec());
+    const eL1z0 = new Entity({ layer: 1, z: 0 }); eL1z0.addComponent(new Rec());
+    const eL0z9 = new Entity({ layer: 0, z: 9 }); eL0z9.addComponent(new Rec());
+    s.add(e5); s.add(e1); s.add(eL1z0); s.add(eL0z9);
+    s.update(0);
+    // layer0: z1, z5, z9 ; layer1: z0
+    expect(order).toEqual([1, 5, 9, 0]);
+  });
+
+  it("auto-resorts when an entity's z changes (immediate)", () => {
+    const order: number[] = [];
+    class Rec extends Component {
+      update() { order.push(this.entity.z); }
+    }
+    const s = new (class extends Scene {})();
+    const a = new Entity({ z: 1 }); a.addComponent(new Rec());
+    const b = new Entity({ z: 2 }); b.addComponent(new Rec());
+    s.add(a); s.add(b);
+    s.update(0);
+    expect(order).toEqual([1, 2]);
+    order.length = 0;
+    b.z = 0;
+    s.update(0);
+    expect(order).toEqual([0, 1]);
+  });
+
+  it("invalidateSort forces a re-sort", () => {
+    const order: number[] = [];
+    class Rec extends Component {
+      update() { order.push(this.entity.z); }
+    }
+    const s = new (class extends Scene {})();
+    const e2 = new Entity({ z: 2 }); e2.addComponent(new Rec());
+    const e1 = new Entity({ z: 1 }); e1.addComponent(new Rec());
+    s.add(e2);
+    s.add(e1);
+    s.update(0);
+    expect(order).toEqual([1, 2]);
+  });
 });
 
 describe("Game Systems & Errors", () => {
