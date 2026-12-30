@@ -221,6 +221,11 @@ export class Game {
     }
     this.currentScene?.onExit();
     this.currentScene?.destroy();
+    // Destroy any scenes still on the stack so their entities/hooks don't leak.
+    // They already received onExit when pushed, so only destroy here.
+    for (const stacked of this.sceneStack) {
+      stacked.destroy();
+    }
     this.sceneStack = [];
     this.currentScene = scene;
     this.currentScene.create();

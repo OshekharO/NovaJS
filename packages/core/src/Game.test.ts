@@ -222,6 +222,22 @@ describe("Game Systems & Errors", () => {
     expect(() => game.setScene(undefined as any)).toThrow("requires a Scene");
   });
 
+  it("setScene destroys stacked scenes (no leak)", () => {
+    const destroyed: string[] = [];
+    class S extends Scene {
+      constructor(public name: string) { super(); }
+      onExit() { destroyed.push(`exit:${this.name}`); }
+      destroy() { destroyed.push(`destroy:${this.name}`); }
+    }
+    const game = new Game({ renderer: fakeRenderer() });
+    game.start(new S("first"));
+    game.pushScene(new S("pushed"));
+    expect(game.sceneStackSize).toBe(1);
+    game.setScene(new S("replaced"));
+    expect(destroyed).toContain("destroy:pushed");
+    expect(game.sceneStackSize).toBe(0);
+  });
+
   it("getDebugInfo reports camera and entities", () => {
     const game = new Game({ renderer: fakeRenderer(), background: "#fff" });
     class S extends Scene {
