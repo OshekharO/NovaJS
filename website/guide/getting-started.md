@@ -29,17 +29,24 @@ npm install @novajs-engine/core @novajs-engine/renderer-canvas
 
 Optional packages you can add later:
 
-| Package | What it adds |
-|---|---|
-| `@novajs-engine/input` | Keyboard, pointer, gamepad + action mapping |
-| `@novajs-engine/physics` | Gravity, AABB collision, tilemap resolution |
-| `@novajs-engine/animation` | Sprite animation + state machine |
-| `@novajs-engine/particles` | Particle emitters |
-| `@novajs-engine/audio` | Sound loading & playback |
-| `@novajs-engine/assets` | Image/JSON loading + texture atlases |
-| `@novajs-engine/math` | Vector2, Rect helpers |
-| `@novajs-engine/tween` | Tweening / easing |
-| `@novajs-engine/object-pool` | Object pooling for bullets, particles, etc. |
+| Package | What it adds | Install |
+|---|---|---|
+| `@novajs-engine/input` | Keyboard, pointer, gamepad + action mapping | `npm i @novajs-engine/input` |
+| `@novajs-engine/physics` | Gravity, AABB collision, tilemap resolution | `npm i @novajs-engine/physics` |
+| `@novajs-engine/animation` | Sprite animation + state machine | `npm i @novajs-engine/animation` |
+| `@novajs-engine/particles` | Particle emitters | `npm i @novajs-engine/particles` |
+| `@novajs-engine/audio` | Sound loading & playback | `npm i @novajs-engine/audio` |
+| `@novajs-engine/assets` | Image/JSON loading + texture atlases | `npm i @novajs-engine/assets` |
+| `@novajs-engine/math` | Vector2, Rect helpers | `npm i @novajs-engine/math` |
+| `@novajs-engine/tween` | Tweening / easing | `npm i @novajs-engine/tween` |
+| `@novajs-engine/object-pool` | Object pooling for bullets, particles, etc. | `npm i @novajs-engine/object-pool` |
+| `@novajs-engine/debug` | Debug overlay | `npm i @novajs-engine/debug` |
+
+Install everything at once:
+
+```bash
+npm install @novajs-engine/core @novajs-engine/renderer-canvas @novajs-engine/input @novajs-engine/physics @novajs-engine/animation @novajs-engine/particles @novajs-engine/audio @novajs-engine/assets @novajs-engine/math @novajs-engine/tween @novajs-engine/object-pool @novajs-engine/debug
+```
 
 ## 3. Add a canvas
 

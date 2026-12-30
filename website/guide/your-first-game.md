@@ -4,6 +4,12 @@ In this tutorial you'll build a tiny playable game: a square that moves with the
 
 By the end you'll have a game loop, keyboard input, collision detection, scoring, and a game-over state. Estimated time: 20 minutes.
 
+## Prerequisites
+
+```bash
+npm install @novajs-engine/core @novajs-engine/renderer-canvas @novajs-engine/input
+```
+
 ## 1. Project setup
 
 Create a project with the CLI (see [Installation](/guide/installation)):
