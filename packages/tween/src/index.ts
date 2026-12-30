@@ -42,7 +42,6 @@ interface TweenOptions<Obj> {
 export class Tween<Obj extends object> {
   private obj: Obj;
   private elapsed = 0;
-  private delayElapsed = 0;
   private completed = false;
   private reversed = false;
   private readonly from: Record<string, number>;
@@ -129,6 +128,19 @@ export class Tween<Obj extends object> {
 
   stop(): void {
     this.completed = true;
+  }
+
+  /** Finish the tween immediately and fire onComplete. */
+  complete(): void {
+    if (this.completed) return;
+    this.elapsed = this.duration;
+    const eased = this.reversed ? 1 - this.easing(1) : this.easing(1);
+    for (const key of Object.keys(this.start)) {
+      (this.obj as any)[key] = this.start[key] + this.delta[key] * eased;
+    }
+    this.onUpdate(this.obj, eased);
+    this.completed = true;
+    this.onComplete();
   }
 }
 
