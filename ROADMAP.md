@@ -30,8 +30,22 @@ NovaJS follows small, verifiable releases. Each milestone has a clear release co
 - Debug utilities, performance improvements.
 - Release condition: new developers can get started without personal assistance.
 
-## v1.0 - Production release
-- Stable public APIs, test coverage.
-- Migration documentation, npm packages.
-- Long-term maintenance policy.
-- Release condition: production-ready engine.
+## v1.1 - Developer experience
+- Developer APIs: shared error hierarchy, typed EventEmitter, System interface, Plugin lifecycle hooks.
+- Debug overlay with entity/system/camera counts.
+- Input: action mapping, rebinding, gamepad.
+- New packages: object-pool, tween.
+- Release condition: complete: shipped.
+
+## v1.2 - Stability & performance
+- Scene sort caching, setScene leak fix, Input init-order fix.
+- Renderer transform/transparent-color caching.
+- Audio/Assets fetch validation.
+- Animator playing flag + transition cleanup.
+- Tween delay precision + complete().
+- Release condition: complete: shipped.
+
+## v1.3 - Polish
+- Expanded documentation (getting-started, your-first-game, README, LLM guide).
+- LLM contribution guide.
+- Release condition: in progress.

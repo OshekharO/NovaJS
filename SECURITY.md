@@ -12,8 +12,10 @@ If you discover a security vulnerability in NovaJS, please report it privately r
 
 | Version | Supported |
 |---------|-----------|
+| 1.2.x   | Yes       |
+| 1.1.x   | Security patches |
 | 1.0.x   | Yes       |
-| 0.5.x   | Yes       |
+| 0.5.x   | Security patches |
 | < 0.5   | No        |
 
 ## Scope
