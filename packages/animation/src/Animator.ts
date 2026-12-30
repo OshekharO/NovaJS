@@ -25,6 +25,10 @@ export class Animator {
   removeState(name: string): void {
     if (this.currentState === name) this.currentState = undefined;
     this.states.delete(name);
+    // Drop transitions that reference the removed state.
+    this.transitions = this.transitions.filter(
+      (t) => t.from !== name && t.to !== name
+    );
   }
 
   setState(name: string): void {
@@ -43,6 +47,7 @@ export class Animator {
   }
 
   update(delta: number): void {
+    if (!this.playing) return;
     // auto transitions
     for (const t of this.transitions) {
       if (this.currentState === t.from && (!t.condition || t.condition())) {
